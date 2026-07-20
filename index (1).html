@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Evaluation 2026 | Sachie-Rocio Beaute & Health Inc.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #F8D7E6;
+            --dark-pink: #E2A6C4;
+            --deep-rose: #B86B8F;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-dark: #4A3E45;
+            --text-light: #8A7682;
+            --shadow-soft: 0 8px 32px 0 rgba(226, 166, 196, 0.2);
+            --shadow-inset: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FFF5F8 0%, #F8D7E6 50%, #E8F0FE 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-blob {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(248,215,230,0.3) 100%);
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: floatBlob 15s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            50% { transform: translateY(-40px) scale(1.1) rotate(180deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .audio-ctrl {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+        .audio-ctrl:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        #app-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 550px;
+            animation: fadeInScale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow-soft), var(--shadow-inset);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--deep-rose);
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--dark-pink), var(--deep-rose));
+            color: white;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(226, 166, 196, 0.4);
+        }
+
+        .magic-code-box {
+            background: white;
+            border: 2px dashed var(--dark-pink);
+            border-radius: 16px;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            animation: fadeInScale 0.4s ease;
+        }
+        .magic-code-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #FFF 0%, var(--primary-pink) 100%);
+            border: 2px solid #FFF;
+            color: var(--deep-rose);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(226, 166, 196, 0.3), inset 0 -3px 0px rgba(222, 144, 182, 0.2);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            outline: none;
+        }
+        .btn-premium:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(226, 166, 196, 0.5), inset 0 -3px 0px rgba(222, 144, 182, 0.2);
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #FFF 100%);
+        }
+        .btn-premium:active {
+            transform: translateY(2px) scale(0.97);
+            box-shadow: 0 3px 6px rgba(226, 166, 196, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 2px solid var(--primary-pink);
+            color: var(--text-light);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover {
+            background: #FFF0F5;
+            color: var(--deep-rose);
+            border-color: var(--dark-pink);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 62, 69, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(74, 62, 69, 0.2);
+            border: 2px solid var(--primary-pink);
+            animation: fadeInScale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            perspective: 1000px;
+        }
+
+        @media (max-width: 480px) {
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+            .glass-card { padding: 30px 20px; }
+        }
+
+        .tarot-card {
+            width: 100%;
+            height: 110px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .tarot-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(226, 166, 196, 0.15);
+            border: 2px solid var(--glass-border);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #FFF5F8 0%, var(--primary-pink) 100%);
+            color: var(--dark-pink);
+        }
+        .card-front::after {
+            content: '✨';
+            font-size: 1.2rem;
+            animation: pulseSparkle 2s infinite ease-in-out;
+        }
+
+        .card-back {
+            background: white;
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .tarot-card.selected .card-back {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, #FFF 100%);
+            border-color: var(--dark-pink);
+            color: var(--deep-rose);
+            box-shadow: 0 0 15px rgba(226, 166, 196, 0.6);
+        }
+
+        .input-group {
+            margin: 20px 0;
+            position: relative;
+        }
+        .input-premium {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--primary-pink);
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            text-align: center;
+            color: var(--text-dark);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .input-premium:focus {
+            border-color: var(--dark-pink);
+            background: white;
+            box-shadow: 0 0 12px rgba(226, 166, 196, 0.4);
+        }
+        .input-hint {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        .error-message {
+            color: #D9534F;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .compact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .makeup-compact {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFF 0%, var(--primary-pink) 100%);
+            border: 4px solid #FFF;
+            box-shadow: 0 8px 20px rgba(226, 166, 196, 0.4);
+            position: relative;
+            animation: openCloseCompact 3s infinite ease-in-out;
+        }
+        .makeup-compact::before {
+            content: '🌸';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+        }
+        @keyframes openCloseCompact {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+        .loading-text {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--deep-rose);
+        }
+
+        .eval-card {
+            max-width: 750px;
+            text-align: left;
+        }
+        .eval-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 2px dashed var(--primary-pink);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .eval-section {
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.4);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .eval-section h3 {
+            font-size: 1rem;
+            color: var(--deep-rose);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .eval-body {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .tarot-advice-box {
+            margin: 30px auto 10px;
+            max-width: 450px;
+            perspective: 1000px;
+        }
+        .advice-card {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .advice-card.flipped {
+            transform: rotateY(180deg);
+        }
+        .advice-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(226, 166, 196, 0.25);
+            border: 3px double var(--primary-pink);
+        }
+        .advice-front {
+            background: linear-gradient(135deg, var(--deep-rose) 0%, var(--dark-pink) 100%);
+            color: white;
+        }
+        .advice-front h4 { font-size: 1.1rem; margin-bottom: 5px; letter-spacing: 1px;}
+        .advice-back {
+            background: white;
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            overflow-y: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: auto;
+            line-height: 1.5;
+            z-index: 10;
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes pulseSparkle {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 999;
+            top: -10px;
+            border-radius: 50%;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkle-container" id="decorations-container">
+        <div class="floating-blob" style="width: 300px; height: 300px; top: -50px; left: -50px; animation-delay: 0s;"></div>
+        <div class="floating-blob" style="width: 250px; height: 250px; bottom: -50px; right: -50px; animation-delay: 3s;"></div>
+    </div>
+
+    <div class="audio-ctrl" id="audioBtn" title="Play Magical BGM">🎵</div>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-dreaming-big-31.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="confirmationModal" class="modal-overlay">
+        <div class="modal-card">
+            <h2 style="color: var(--deep-rose); font-size: 1.4rem; margin-bottom: 10px;">Confirm Identity ✨</h2>
+            <p style="font-size: 0.95rem; color: var(--text-light); line-height: 1.5;">
+                You selected <strong id="modalSelectedName" style="color: var(--deep-rose); font-size: 1.1rem;">[NAME]</strong>.<br>Are you sure this is your correct name?
+            </p>
+            <div class="modal-buttons">
+                <button class="btn-secondary" onclick="closeConfirmationModal()">Cancel</button>
+                <button class="btn-premium" style="padding: 10px 24px; font-size: 0.95rem;" onclick="confirmTargetIdentity()">Yes, that's me! 🌸</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container">
+
+        <div id="page-welcome" class="page active">
+            <div class="glass-card">
+                <span class="badge">EVALUATION 2026</span>
+                <h1>Welcome! ✨</h1>
+                <p class="subtitle">This evaluation was prepared to help you grow professionally. Please answer one short activity before accessing your personal evaluation.</p>
+                <button class="btn-premium" onclick="navigateToPage(2)">Begin 🌸</button>
+            </div>
+        </div>
+
+        <div id="page-icebreaker" class="page">
+            <div class="glass-card">
+                <span class="badge">STEP 01 — ICEBREAKER</span>
+                <h1>Before You Continue...</h1>
+                <p class="subtitle">Choose ONE teammate you'd love to work with more in the future or become closer with. (Tap a card to flip it! ✨)</p>
+                
+                <div class="card-grid" id="icebreaker-grid"></div>
+
+                <div id="icebreaker-action" style="display: none; animation: fadeInScale 0.4s ease;">
+                    <button class="btn-premium" onclick="saveIcebreakerSelection()">Continue 💖</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-select-name" class="page">
+            <div class="glass-card">
+                <span class="badge">STEP 02 — IDENTITY</span>
+                <h1>Who Are You? 🌸</h1>
+                <p class="subtitle">Please select your beautiful name from the choices below to proceed to your profile.</p>
+                
+                <div class="card-grid" id="select-name-grid"></div>
+            </div>
+        </div>
+
+        <div id="page-verify" class="page">
+            <div class="glass-card">
+                <span class="badge">SECURITY VERIFICATION</span>
+                <h1 id="verify-title">Verify Your Identity</h1>
+                <p class="subtitle">To keep your evaluation secure, please type your birthdate to unlock your randomly generated magic verification token code.</p>
+                
+                <div class="input-group">
+                    <input type="text" class="input-premium" id="birthdateInput" placeholder="MMDDYYYY" maxlength="8" oninput="handleBirthdateInput(this)">
+                    <p class="input-hint">Type your full birthdate (8 digits) to call the magic 🔮</p>
+                </div>
+
+                <div id="magicCodeDisplay" class="magic-code-box" style="display: none;">
+                    ✨ Your Unique Verification Code is:
+                    <span id="generatedCode" class="magic-code-number">0000</span>
+                </div>
+
+                <div class="input-group" id="password-container">
+                    <input type="password" class="input-premium" style="letter-spacing: 4px;" id="passwordInput" placeholder="Enter Token Code">
+                    <p class="input-hint">Verify by typing the generated code from above</p>
+                    <p class="error-message" id="errorMsg">Incorrect verification code. Please try again. 🎀</p>
+                </div>
+
+                <button class="btn-premium" onclick="verifyPassword()">Verify Card 🔓</button>
+            </div>
+        </div>
+
+        <div id="page-loading" class="page">
+            <div class="glass-card">
+                <div class="compact-container">
+                    <div class="makeup-compact"></div>
+                    <p class="loading-text" id="loadingText">Preparing your evaluation...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-evaluation" class="page eval-card">
+            <div class="glass-card">
+                <div class="eval-header">
+                    <div>
+                        <span class="badge">CONFIDENTIAL PROFILE</span>
+                        <h1 id="eval-name" style="font-size: 2.2rem; margin: 0;">NAME</h1>
+                    </div>
+                </div>
+
+                <div class="eval-section">
+                    <h3>📈 Performance Summary</h3>
+                    <div class="eval-body" id="eval-core"></div>
+                </div>
+
+                <div class="tarot-advice-box">
+                    <div class="advice-card" id="adviceCard" onclick="flipAdviceCard()">
+                        <div class="advice-face advice-front">
+                            <h4>YOUR TAROT ADVICE CARD 🔮</h4>
+                            <p style="font-size: 0.75rem; opacity: 0.9; margin-top:5px;">Tap to flip and reveal your personalized advice & growth insights ✨</p>
+                        </div>
+                        <div class="advice-face advice-back">
+                            <strong style="color: var(--deep-rose); margin-bottom: 5px; display: block;">The Wheel of Fortune (Growth Outlook)</strong>
+                            <p id="eval-advice-text" style="font-size: 0.8rem; line-height: 1.4;"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px; border-top: 2px dashed var(--primary-pink); padding-top: 20px;">
+                    <p style="font-weight: 500; color: var(--deep-rose);">Thank you for your hard work. 💕</p>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 4px;">We hope this feedback helps you continue growing professionally.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Sachie-Rocio Beaute & Health Inc.<br>
+        <strong>Performance Evaluation System 2026</strong>
+    </footer>
+
+    <script>
+        const evaluations = {
+            JD: {
+                core: "The primary feedback regarding you focuses on communication. Your teammates understood that there were legitimate reasons behind delays related to documentation. However, they felt that earlier updates would have prevented confusion and allowed the team to adjust expectations.<br><br>In any professional workplace, timely communication is just as important as completing tasks. Even when circumstances are outside your control, keeping teammates informed helps maintain trust and allows projects to continue smoothly. Additionally, there were instances where different explanations were given regarding the same situation, which created confusion among teammates.",
+                advice: "While circumstances can change, it is important to provide one clear, consistent, and transparent update so everyone remains aligned. Consistency in communication builds trust and helps the team plan accordingly."
+            },
+            DANA: {
+                core: "Your teammates generally find you easy to work with, but there are concerns regarding communication and visibility. Some evaluators mentioned that you can be difficult to reach and don't always contribute suggestions during discussions. Even if you're completing your assigned work, actively participating in conversations demonstrates engagement and commitment to the team.",
+                advice: "You have a strong foundation. Becoming more responsive and vocal during collaborations will help others better recognize your contributions. Take more opportunities to collaborate, build stronger working relationships, and grow alongside the team."
+            },
+            ELA: {
+                core: "Overall, you received very positive feedback. The only constructive observation mentioned was paying closer attention to small details in your outputs and remaining focused during work. These are relatively minor concerns and can easily be improved through consistency and careful review before submission. Continue maintaining your positive attitude and collaborative mindset.",
+                advice: "Be mindful of how you communicate with your heads and supervisors. It is always welcome to share your ideas, but once a direction has been finalized, it is important to respect and trust the decisions made by leadership. Professional growth means knowing when to voice your opinion and when to adapt."
+            },
+            SEPHIE: {
+                core: "Overall, your evaluations were overwhelmingly positive. The only suggestion mentioned was to communicate your creative ideas and concepts more openly with teammates. Sharing your vision earlier during planning stages can make collaboration smoother and help everyone work toward the same creative direction. Keep up the excellent work while continuing to encourage open communication.",
+                advice: "Don't hesitate to take initiative in leading discussions when appropriate. At the same time, please be mindful of maintaining fairness and professionalism. Avoid showing favoritism toward certain teammates, and balance your focus during office hours so extended personal conversations don't disrupt workplace productivity."
+            },
+            KEENA: {
+                core: "You did not receive any constructive concerns from your evaluators. Your teammates describe you as pleasant, reliable, and easy to work with. Continue maintaining your professionalism, consistency, and positive attitude.",
+                advice: "Although there are currently no major concerns, always remain open to feedback and continuous improvement. Keep challenging yourself creatively, remain engaged with the team, and don't be afraid to take on bigger responsibilities to become an even stronger contributor."
+            },
+            JOAN: {
+                core: "The main feedback you received centers around confidence and participation. Your teammates would like to hear more of your ideas during discussions. You have shown that you're capable of working well with others, but contributing more suggestions and speaking up during brainstorming sessions will help the team benefit from your creativity. Remember that no idea is too small to share.",
+                advice: "Another recurring concern is your availability and communication. There have been several instances where teammates were unsure of your status because you were inactive or difficult to reach. Providing status updates, even when navigating personal tasks, makes collaboration smoother and builds greater trust."
+            },
+            MAGGIE: {
+                core: "Your teammates consistently recognize the quality of your work and how well your content matches the CANMAKE aesthetic. Your creativity is evident, and the outputs you do submit are well-executed and aligned with the brand. However, one recurring observation is the consistency and pace of your contributions. While the quality of your work is appreciated, the quantity of completed outputs has been noticeably lower than expected.",
+                advice: "In a professional environment, balancing both quality and productivity is essential. We encourage you to participate more actively during team collaborations. Explore different types of content, take on more responsibilities, and maximize your potential beyond a single editing style."
+            },
+            ARRIANE: {
+                core: "Overall, your teammates recognize that you're approachable, creative, and enjoyable to work with. However, there are recurring concerns that should be addressed if you want to grow professionally. The most common feedback is about professional communication and work quality. Another recurring observation is the quality of your content; small details such as lighting, composition, and following through with agreed brainstorming ideas make a significant difference.",
+                advice: "Learning when to be more concise and work-focused is important. Please be mindful of the language you use and the jokes you make. Excessive profanity or 'kanal' humor can unintentionally affect your professional image when overheard by other departments. Prioritize execution details alongside your great ideas!"
+            },
+            ROBE: {
+                core: "You are consistently viewed as one of the team's strongest contributors. Most teammates describe you as reliable, hardworking, creative, and someone they can depend on. The only recurring feedback is to remain mindful of professionalism in all situations.",
+                advice: "Since you naturally take the lead, remember that leadership includes ensuring everyone feels heard and recognizing teammates' strengths rather than focusing primarily on shortcomings. Be mindful of facial expressions that could be misunderstood, and continue to challenge yourself with new editing styles."
+            },
+            DAPHNE: {
+                core: "Your teammates appreciate your professionalism and recognize your willingness to contribute. However, there are consistent comments regarding communication, initiative, and overall pace in the workplace. Several evaluators mentioned that you tend to stay quiet during discussions and your work pace can be slower than expected, making it difficult to keep up with deadlines.",
+                advice: "Simply completing assigned tasks isn't always enough. Proactively communicate progress, ask questions, and contribute during brainstorming sessions. Balance office conversations with productivity, and build up your confidence and willingness to learn to let your talent shine."
+            },
+            KAE: {
+                core: "Many teammates admire your creativity and believe your aesthetic aligns well with the brand. However, there are repeated comments regarding punctuality and communication. Being late—even occasionally—creates a negative impression in a professional workplace because it affects everyone else's schedule.",
+                advice: "Staying active in work-related communication is just as important as producing good outputs. We hope to see your creativity more consistently. Improving consistency, punctuality, and active collaboration will allow your natural talent to shine beautifully."
+            },
+            PAT: {
+                core: "The primary concern raised about you is your level of participation. Several teammates mentioned that you tend to stay quiet during work discussions and rarely take initiative. While being reserved is completely okay personally, professional environments require active participation.",
+                advice: "We encourage you to become more involved during onsite work. Your creativity should be visible not only in your outputs at home but also during office brainstorming sessions. Managing your time more efficiently during onsite days will help maximize your productivity."
+            },
+            ANGEL: {
+                core: "Your teammates describe you as positive, approachable, and enjoyable to work with. However, there are several recurring points that deserve attention involving communication, creativity, punctuality, and maintaining professionalism in public settings. Additionally, your content could benefit from stronger attention to photography fundamentals such as lighting and composition.",
+                advice: "Remember that the office is a shared professional space. Being aware of your vocal volume and surroundings when bonding reflects professionalism. These small adjustments will have a significant impact on how beautifully you represent both yourself and the brand."
+            }
+        };
+
+        const teamNames = Object.keys(evaluations).sort(); 
+        let selectedTeammate = "";
+        let pendingTargetUser = ""; 
+        let verifiedTargetUser = "";
+        let expectedVerificationCode = "";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            generateSparkles();
+            buildGrids();
+            setupAudio();
+
+            if (localStorage.getItem("eval_unlocked_2026") === "true") {
+                verifiedTargetUser = localStorage.getItem("eval_user");
+                if (verifiedTargetUser) {
+                    navigateToPage(4);
+                    document.getElementById("verify-title").innerText = `Welcome Back, ${verifiedTargetUser}`;
+                }
+            }
+        });
+
+        function buildGrids() {
+            const ibGrid = document.getElementById("icebreaker-grid");
+            const snGrid = document.getElementById("select-name-grid");
+
+            teamNames.forEach(name => {
+                const ibCard = document.createElement("div");
+                ibCard.className = "tarot-card";
+                ibCard.innerHTML = `<div class="card-face card-front"></div><div class="card-face card-back">${name}</div>`;
+                ibCard.onclick = () => selectIcebreakerCard(ibCard, name);
+                ibGrid.appendChild(ibCard);
+
+                const snCard = document.createElement("div");
+                snCard.className = "tarot-card";
+                snCard.innerHTML = `<div class="card-face card-front"></div><div class="card-face card-back">${name}</div>`;
+                snCard.onclick = () => selectTargetIdentity(snCard, name);
+                snGrid.appendChild(snCard);
+            });
+        }
+
+        function navigateToPage(pageNum) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            if(pageNum === 1) document.getElementById("page-welcome").classList.add("active");
+            if(pageNum === 2) document.getElementById("page-icebreaker").classList.add("active");
+            if(pageNum === 3) document.getElementById("page-select-name").classList.add("active");
+            if(pageNum === 4) document.getElementById("page-verify").classList.add("active");
+            if(pageNum === 5) document.getElementById("page-evaluation").classList.add("active");
+        }
+
+        function selectIcebreakerCard(cardElement, name) {
+            document.querySelectorAll("#icebreaker-grid .tarot-card").forEach(c => c.classList.remove("selected", "flipped"));
+            cardElement.classList.add("flipped", "selected");
+            selectedTeammate = name;
+            document.getElementById("icebreaker-action").style.display = "block";
+        }
+
+        function saveIcebreakerSelection() {
+            if(!selectedTeammate) return;
+            navigateToPage(3);
+        }
+
+        function selectTargetIdentity(cardElement, name) {
+            cardElement.classList.add("flipped", "selected");
+            pendingTargetUser = name;
+            
+            setTimeout(() => {
+                document.getElementById("modalSelectedName").innerText = name;
+                document.getElementById("confirmationModal").style.display = "flex";
+            }, 400);
+        }
+
+        function closeConfirmationModal() {
+            document.getElementById("confirmationModal").style.display = "none";
+            document.querySelectorAll("#select-name-grid .tarot-card").forEach(c => c.classList.remove("selected", "flipped"));
+            pendingTargetUser = "";
+        }
+
+        function confirmTargetIdentity() {
+            document.getElementById("confirmationModal").style.display = "none";
+            verifiedTargetUser = pendingTargetUser;
+            
+            navigateToPage(4);
+            document.getElementById("verify-title").innerText = `Verify As ${verifiedTargetUser}`;
+            
+            document.getElementById("birthdateInput").value = "";
+            document.getElementById("passwordInput").value = "";
+            document.getElementById("magicCodeDisplay").style.display = "none";
+            expectedVerificationCode = "";
+        }
+
+        function handleBirthdateInput(element) {
+            const val = element.value.trim();
+            const displayBox = document.getElementById("magicCodeDisplay");
+            const codeSpan = document.getElementById("generatedCode");
+            
+            if(val.length === 8) {
+                if(!expectedVerificationCode) {
+                    expectedVerificationCode = String(Math.floor(1000 + Math.random() * 9000));
+                }
+                codeSpan.innerText = expectedVerificationCode;
+                displayBox.style.display = "block";
+            } else {
+                displayBox.style.display = "none";
+                expectedVerificationCode = "";
+            }
+        }
+
+        function verifyPassword() {
+            const inputVal = document.getElementById("passwordInput").value.trim();
+            const pContainer = document.getElementById("password-container");
+            const errEl = document.getElementById("errorMsg");
+
+            if (expectedVerificationCode !== "" && inputVal === expectedVerificationCode) {
+                errEl.style.display = "none";
+                runCuteLoadingSequence();
+            } else {
+                pContainer.classList.add("shake");
+                errEl.style.display = "block";
+                setTimeout(() => pContainer.classList.remove("shake"), 500);
+            }
+        }
+
+        function runCuteLoadingSequence() {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById("page-loading").classList.add("active");
+
+            const phrases = ["Preparing your evaluation... ✨", "Reflecting your growth... 🌸", "Almost there... 💕"];
+            let index = 0;
+            const interval = setInterval(() => {
+                index++;
+                if(index < phrases.length) document.getElementById("loadingText").innerText = phrases[index];
+            }, 1000);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                renderAndShowEvaluation();
+            }, 3200);
+        }
+
+        function renderAndShowEvaluation() {
+            const data = evaluations[verifiedTargetUser];
+            if(!data) return;
+
+            document.getElementById("eval-name").innerText = verifiedTargetUser;
+            document.getElementById("eval-core").innerHTML = data.core;
+            document.getElementById("eval-advice-text").innerHTML = data.advice;
+
+            localStorage.setItem("eval_unlocked_2026", "true");
+            localStorage.setItem("eval_user", verifiedTargetUser);
+            if (selectedTeammate) localStorage.setItem("eval_teammate_pick", selectedTeammate);
+            localStorage.setItem("eval_timestamp", new Date().toLocaleString());
+
+            navigateToPage(5);
+            triggerConfetti();
+        }
+
+        function flipAdviceCard() {
+            document.getElementById("adviceCard").classList.toggle("flipped");
+        }
+
+        function generateSparkles() {
+            const container = document.getElementById("decorations-container");
+            for (let i = 0; i < 25; i++) {
+                const sparkle = document.createElement("div");
+                sparkle.className = "sparkle";
+                sparkle.style.width = sparkle.style.height = `${Math.random() * 6 + 4}px`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.animationDelay = `${Math.random() * 4}s`;
+                container.appendChild(sparkle);
+            }
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                confetti.style.backgroundColor = ["#F8D7E6","#E2A6C4","#B86B8F","#FFF"][Math.floor(Math.random() * 4)];
+                confetti.style.transform = `scale(${Math.random() * 0.8 + 0.4})`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        function setupAudio() {
+            const audioBtn = document.getElementById("audioBtn");
+            const music = document.getElementById("bgMusic");
+            audioBtn.addEventListener("click", () => {
+                if (music.paused) {
+                    music.play().catch(e => console.log("Audio handler hook:", e));
+                    audioBtn.innerText = "🌸";
+                    audioBtn.style.animation = "pulseSparkle 2s infinite ease-in-out";
+                } else {
+                    music.pause();
+                    audioBtn.innerText = "🎵";
+                    audioBtn.style.animation = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
